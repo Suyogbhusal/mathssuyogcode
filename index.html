@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mathematical Programs Dashboard</title>
+<style>
+body {
+    font-family: 'Courier New', monospace;
+    background: linear-gradient(135deg,#f0e6d6,#ffffff);
+    color: #333;
+    padding: 50px 20px;
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 40px;
+    font-size: 2.5rem;
+}
+
+.dashboard {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    justify-items: center;
+}
+
+.card {
+    background: linear-gradient(135deg,#FFD966,#FFC107);
+    padding: 20px;
+    border-radius: 15px;
+    width: 100%;
+    max-width: 250px;
+    text-align: center;
+    cursor: pointer;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+.card-icon {
+    font-size: 2rem;
+    margin-bottom: 10px;
+}
+
+.output-container {
+    background: rgba(0,0,0,0.85);
+    color: #fff;
+    padding: 20px;
+    margin-top: 40px;
+    border-radius: 15px;
+    white-space: pre;
+    font-family: 'Courier New', monospace;
+    line-height: 1.5;
+    display: none;
+}
+
+.output-line {
+    opacity: 0;
+    animation: lineAppear 0.5s forwards;
+}
+
+@keyframes lineAppear {
+    from {opacity:0; transform: translateX(-20px);}
+    to {opacity:1; transform: translateX(0);}
+}
+</style>
+</head>
+<body>
+
+<h1>Algorithms in Action</h1>
+
+<div class="dashboard">
+    <div class="card" onclick="runProgram('factorial')">
+        <div class="card-icon">❗</div>
+        Factorial
+    </div>
+    <div class="card" onclick="runProgram('palindrome')">
+        <div class="card-icon">🧭</div>
+        Palindrome
+    </div>
+    <div class="card" onclick="runProgram('armstrong')">
+        <div class="card-icon">⭐</div>
+        Armstrong
+    </div>
+    <div class="card" onclick="runProgram('prime')">
+        <div class="card-icon">🔒</div>
+        Prime Check
+    </div>
+    <div class="card" onclick="runProgram('reverse')">
+        <div class="card-icon">↩️</div>
+        Reverse Number
+    </div>
+    <div class="card" onclick="runProgram('digitsum')">
+        <div class="card-icon">∑</div>
+        Digit Sum
+    </div>
+</div>
+
+<div class="output-container" id="output"></div>
+
+<script>
+const outputDiv = document.getElementById('output');
+let delay;
+
+const programs = {
+    factorial: [
+        'Factorial Program:',
+        'int n=5, fact=1;',
+        'for(int i=1;i<=n;i++){ fact*=i; }',
+        'printf("Factorial of %d is %d", n, fact);',
+        '// Output: 120'
+    ],
+    palindrome: [
+        'Palindrome Program:',
+        'int n=121, temp=n, rev=0, digit;',
+        'while(temp>0){ digit=temp%10; rev=rev*10+digit; temp/=10; }',
+        'if(n==rev) printf("Palindrome"); else printf("Not Palindrome");',
+        '// Output: Palindrome'
+    ],
+    armstrong: [
+        'Armstrong Program:',
+        'int n=153, temp=n, sum=0, digit;',
+        'while(temp>0){ digit=temp%10; sum+=digit*digit*digit; temp/=10; }',
+        'if(sum==n) printf("Armstrong"); else printf("Not Armstrong");',
+        '// Output: Armstrong'
+    ],
+    prime: [
+        'Prime Check Program:',
+        'int n=17, flag=0;',
+        'for(int i=2;i<=n/2;i++){ if(n%i==0){ flag=1; break; } }',
+        'if(flag==0) printf("Prime"); else printf("Not Prime");',
+        '// Output: Prime'
+    ],
+    reverse: [
+        'Reverse Number Program:',
+        'int n=12345, rev=0, digit;',
+        'while(n>0){ digit=n%10; rev=rev*10+digit; n/=10; }',
+        'printf("Reversed Number: %d", rev);',
+        '// Output: 54321'
+    ],
+    digitsum: [
+        'Digit Sum Program:',
+        'int n=12345, sum=0, digit;',
+        'while(n>0){ digit=n%10; sum+=digit; n/=10; }',
+        'printf("Sum of digits: %d", sum);',
+        '// Output: 15'
+    ]
+};
+
+function runProgram(name){
+    outputDiv.innerHTML = '';
+    outputDiv.style.display = 'block';
+    delay = 0.2;
+    programs[name].forEach(line => {
+        const div = document.createElement('div');
+        div.className='output-line';
+        div.style.animationDelay = `${delay}s`;
+        div.textContent=line;
+        outputDiv.appendChild(div);
+        delay +=0.3;
+    });
+}
+</script>
+
+</body>
+</html>
